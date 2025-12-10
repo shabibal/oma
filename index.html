@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة همّة التعليمية</title>
+    
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- All CSS is here -->
+    <style>
+        /* --- CSS Variables --- */
+        :root {
+            --primary-color: #6c5ce7;
+            --secondary-color: #a29bfe;
+            --background-color: #f5f3ff;
+            --card-background: #ffffff;
+            --text-color: #2d3436;
+            --text-light: #636e72;
+            --border-color: #dfe6e9;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.07);
+            --font-family: 'Tajawal', sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #a29bfe;
+            --secondary-color: #6c5ce7;
+            --background-color: #1e1e2e;
+            --card-background: #2d2d44;
+            --text-color: #ececec;
+            --text-light: #b2b2b2;
+            --border-color: #444466;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- Global Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- Theme Toggle Button --- */
+        #theme-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        #theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- Header --- */
+        #main-header {
+            background-color: var(--card-background);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        #main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #main-header h1 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        #main-header h1 i {
+            margin-left: 10px;
+        }
+
+        #main-header nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        #main-header nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Auth Page --- */
+        #auth-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            background: var(--card-background);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        .form-container h2 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .form-container .subtitle {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+            text-align: right;
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: var(--font-family);
+            background-color: var(--background-color);
+            color: var(--text-color);
+            transition: border-color 0.3s;
+        }
+
+        .input-group select {
+            padding-left: 15px;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: #5641d0;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            padding: 10px 20px;
+            background-color: var(--secondary-color);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #8b7ff7;
+        }
+
+        .form-container p {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-container a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .demo-accounts {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* --- Dashboard --- */
+        .dashboard-page h2 {
+            margin-bottom: 2rem;
+            color: var(--text-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-background);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-background);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+            border-bottom: 2px solid var(--background-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .card h3 i {
+            margin-left: 10px;
+            color: var(--primary-color);
+        }
+
+        /* --- Dropzone --- */
+        .dropzone {
+            border: 2px dashed var(--border-color);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+
+        .dropzone:hover {
+            border-color: var(--primary-color);
+            background-color: var(--background-color);
+        }
+
+        .dropzone i {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .dropzone p {
+            color: var(--text-light);
+        }
+
+        .link-style {
+            color: var(--primary-color);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* --- Announcement Form --- */
+        #announcement-form input, #announcement-form select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: var(--font-family);
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        .editor-toolbar button {
+            background: var(--background-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-left: 5px;
+        }
+
+        #announcement-content {
+            min-height: 150px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            text-align: right;
+        }
+
+        #announcement-content:empty:before {
+            content: attr(placeholder);
+            color: var(--text-light);
+        }
+
+        /* --- Student View --- */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .course-item-card {
+            background: var(--background-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .course-item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .course-item-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* --- Course Page --- */
+        .back-btn {
+            background: var(--text-light);
+            color: var(--card-background);
+            padding: 8px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-family);
+            transition: background-color 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: var(--primary-color);
+        }
+
+        .course-header {
+            margin-bottom: 2rem;
+        }
+
+        .course-content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .course-content-grid ul {
+            list-style: none;
+        }
+
+        .course-content-grid ul li {
+            background: var(--background-color);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-right: 4px solid var(--primary-color);
+        }
+        
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .action-grid, .course-content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .courses-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+
+    <!-- Main Header (Hidden by default) -->
+    <header id="main-header" class="hidden">
+        <div class="container">
+            <h1><i class="fas fa-graduation-cap"></i> منصة همّة</h1>
+            <nav>
+                <a href="#" id="dashboard-link"><i class="fas fa-home"></i> لوحة التحكم</a>
+                <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Authentication Page (Login/Register) -->
+        <section id="auth-page">
+            <div class="form-container">
+                <!-- Login Form -->
+                <div id="login-section">
+                    <h2>مرحباً بعودتك</h2>
+                    <p class="subtitle">سجل دخول إلى حسابك للبدء</p>
+                    <form id="login-form">
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="login-email" placeholder="البريد الإلكتروني" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="login-password" placeholder="كلمة المرور" required>
+                        </div>
+                        <button type="submit" class="btn-primary"><i class="fas fa-sign-in-alt"></i> دخول</button>
+                    </form>
+                    <p>ليس لديك حساب؟ <a href="#" id="show-register">إنشاء حساب جديد</a></p>
+                    <div class="demo-accounts">
+                        <p>حسابات تجريبية:</p>
+                        <p><strong>معلم:</strong> teacher@demo.com | password</p>
+                        <p><strong>طالب:</strong> student@demo.com | password</p>
+                    </div>
+                </div>
+
+                <!-- Register Form -->
+                <div id="register-section" class="hidden">
+                    <h2>إنشاء حساب جديد</h2>
+                    <p class="subtitle">انضم إلى مجتمعنا التعليمي</p>
+                    <form id="register-form">
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="register-name" placeholder="الاسم الكامل" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="register-email" placeholder="البريد الإلكتروني" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="register-password" placeholder="كلمة المرور" required>
+                        </div>
+                        <select id="register-role" required>
+                            <option value="">اختر دورك</option>
+                            <option value="student">طالب</option>
+                            <option value="teacher">معلم</option>
+                        </select>
+                        <button type="submit" class="btn-primary"><i class="fas fa-user-plus"></i> إنشاء حساب</button>
+                    </form>
+                    <p>لديك حساب بالفعل؟ <a href="#" id="show-login">تسجيل الدخول</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Page (for both roles) -->
+        <section id="dashboard-page" class="dashboard-page hidden">
+            <h2>لوحة التحكم، <span id="user-name"></span></h2>
+            
+            <!-- Teacher View -->
+            <div id="teacher-view">
+                <div class="stats-grid">
+                    <div class="stat-card"><i class="fas fa-book"></i><h3 id="courses-count">0</h3><p>مادة</p></div>
+                    <div class="stat-card"><i class="fas fa-file-alt"></i><h3 id="files-count">0</h3><p>ملف</p></div>
+                    <div class="stat-card"><i class="fas fa-bullhorn"></i><h3 id="announcements-count">0</h3><p>إعلان</p></div>
+                </div>
+                <div class="action-grid">
+                    <div class="card">
+                        <h3><i class="fas fa-plus-circle"></i> إنشاء مادة جديدة</h3>
+                        <form id="create-course-form">
+                            <input type="text" id="course-name" placeholder="اسم المادة" required>
+                            <button type="submit" class="btn-secondary">إنشاء</button>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-cloud-upload-alt"></i> رفع محتوى</h3>
+                        <div id="dropzone" class="dropzone">
+                            <i class="fas fa-cloud-upload-alt fa-2x"></i>
+                            <p>اسحب وأفلت الملفات هنا، أو <label for="file-input" class="link-style">اختر من جهازك</label></p>
+                            <input type="file" id="file-input" multiple accept="image/*, .pdf, .doc, .docx, .ppt, .pptx, .zip">
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-bullhorn"></i> نشر إعلان</h3>
+                        <form id="announcement-form">
+                            <select id="announcement-course" required><option value="">اختر المادة</option></select>
+                            <input type="text" id="announcement-title" placeholder="عنوان الإعلان" required>
+                            <div class="editor-toolbar">
+                                <button type="button" id="bold-btn"><i class="fas fa-bold"></i></button>
+                                <button type="button" id="italic-btn"><i class="fas fa-italic"></i></button>
+                                <button type="button" id="list-btn"><i class="fas fa-list-ul"></i></button>
+                            </div>
+                            <div id="announcement-content" contenteditable="true" placeholder="اكتب محتوى الإعلان هنا..."></div>
+                            <button type="submit" class="btn-secondary">نشر</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student View -->
+            <div id="student-view" class="hidden">
+                <div class="card">
+                    <h3><i class="fas fa-book-open"></i> موادي الدراسية</h3>
+                    <div id="student-courses-list" class="courses-grid">
+                        <!-- JS will populate this -->
+                    </div>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-bell"></i> آخر الإعلانات</h3>
+                    <ul id="student-announcements-list">
+                        <!-- JS will populate this -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Page (for both roles) -->
+        <section id="course-page" class="hidden">
+            <button id="back-to-dashboard" class="back-btn"><i class="fas fa-arrow-right"></i> العودة</button>
+            <div class="course-header">
+                <h2 id="course-title"></h2>
+            </div>
+            <div class="course-content-grid">
+                <div class="card">
+                    <h3><i class="fas fa-folder-open"></i> ملفات المادة</h3>
+                    <ul id="course-files-list">
+                        <!-- JS will populate this -->
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-bullhorn"></i> إعلانات المادة</h3>
+                    <ul id="course-announcements-list">
+                        <!-- JS will populate this -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- All JavaScript is here -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- THEME TOGGLE ---
+            const themeToggle = document.getElementById('theme-toggle');
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            themeToggle.innerHTML = currentTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+
+            themeToggle.addEventListener('click', () => {
+                const newTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                themeToggle.innerHTML = newTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            });
+
+            // --- DATABASE & STATE MANAGEMENT (using localStorage) ---
+            const storageKey = 'hemmahPlatformData';
+            let db = {
+                users: [
+                    { id: 1, name: 'أحمد المعلم', email: 'teacher@demo.com', password: 'password', role: 'teacher' },
+                    { id: 2, name: 'محمد الطالب', email: 'student@demo.com', password: 'password', role: 'student' }
+                ],
+                courses: [
+                    { id: 101, name: 'رياضيات (1)', teacherId: 1 },
+                    { id: 102, name: 'علوم الحاسب', teacherId: 1 }
+                ],
+                content: {
+                    files: [],
+                    announcements: []
+                },
+                currentUser: null
+            };
+
+            // Load data from localStorage if it exists
+            const storedData = localStorage.getItem(storageKey);
+            if (storedData) {
+                db = JSON.parse(storedData);
+            }
+
+            function saveToLocalStorage() {
+                localStorage.setItem(storageKey, JSON.stringify(db));
+            }
+
+            // --- DOM ELEMENTS ---
+            const authPage = document.getElementById('auth-page');
+            const dashboardPage = document.getElementById('dashboard-page');
+            const coursePage = document.getElementById('course-page');
+            const mainHeader = document.getElementById('main-header');
+
+            const loginSection = document.getElementById('login-section');
+            const registerSection = document.getElementById('register-section');
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const showRegisterLink = document.getElementById('show-register');
+            const showLoginLink = document.getElementById('show-login');
+
+            const userNameSpan = document.getElementById('user-name');
+            const logoutBtn = document.getElementById('logout-btn');
+            const dashboardLink = document.getElementById('dashboard-link');
+
+            // Teacher View Elements
+            const teacherView = document.getElementById('teacher-view');
+            const studentView = document.getElementById('student-view');
+            const coursesCount = document.getElementById('courses-count');
+            const filesCount = document.getElementById('files-count');
+            const announcementsCount = document.getElementById('announcements-count');
+            const createCourseForm = document.getElementById('create-course-form');
+            const dropzone = document.getElementById('dropzone');
+            const fileInput = document.getElementById('file-input');
+            const announcementForm = document.getElementById('announcement-form');
+            const announcementCourseSelect = document.getElementById('announcement-course');
+
+            // Student View Elements
+            const studentCoursesList = document.getElementById('student-courses-list');
+            const studentAnnouncementsList = document.getElementById('student-announcements-list');
+
+            // Course Page Elements
+            const backToDashboardBtn = document.getElementById('back-to-dashboard');
+            const courseTitle = document.getElementById('course-title');
+            const courseFilesList = document.getElementById('course-files-list');
+            const courseAnnouncementsList = document.getElementById('course-announcements-list');
+            
+            // Rich text editor buttons
+            const boldBtn = document.getElementById('bold-btn');
+            const italicBtn = document.getElementById('italic-btn');
+            const listBtn = document.getElementById('list-btn');
+            const announcementContent = document.getElementById('announcement-content');
+
+            // --- FUNCTIONS ---
+            function showPage(pageId) {
+                document.querySelectorAll('main > section').forEach(page => page.classList.add('hidden'));
+                document.getElementById(pageId).classList.remove('hidden');
+            }
+
+            function showHeader() {
+                mainHeader.classList.remove('hidden');
+            }
+
+            function hideHeader() {
+                mainHeader.classList.add('hidden');
+            }
+
+            function renderDashboard() {
+                if (!db.currentUser) return;
+
+                showHeader();
+                showPage('dashboard-page');
+                userNameSpan.textContent = db.currentUser.name;
+
+                if (db.currentUser.role === 'teacher') {
+                    teacherView.classList.remove('hidden');
+                    studentView.classList.add('hidden');
+                    renderTeacherDashboard();
+                } else {
+                    studentView.classList.remove('hidden');
+                    teacherView.classList.add('hidden');
+                    renderStudentDashboard();
+                }
+            }
+
+            function renderTeacherDashboard() {
+                const teacherCourses = db.courses.filter(c => c.teacherId === db.currentUser.id);
+                coursesCount.textContent = teacherCourses.length;
+                filesCount.textContent = db.content.files.length;
+                announcementsCount.textContent = db.content.announcements.length;
+
+                // Populate course select for announcements
+                announcementCourseSelect.innerHTML = '<option value="">اختر المادة</option>' +
+                    teacherCourses.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            }
+
+            function renderStudentDashboard() {
+                // For simplicity, student sees all courses
+                studentCoursesList.innerHTML = db.courses.map(c => `
+                    <div class="course-item-card" data-course-id="${c.id}">
+                        <i class="fas fa-book"></i>
+                        <h4>${c.name}</h4>
+                    </div>
+                `).join('');
+
+                // Show latest 3 announcements
+                const latestAnnouncements = db.content.announcements.sort((a,b) => b.timestamp - a.timestamp).slice(0, 3);
+                studentAnnouncementsList.innerHTML = latestAnnouncements.map(a => {
+                    const course = db.courses.find(c => c.id === a.courseId);
+                    return `<li><strong>${a.title}</strong> - ${course ? course.name : 'N/A'}<br>${a.content}</li>`;
+                }).join('');
+            }
+
+            function renderCoursePage(courseId) {
+                const course = db.courses.find(c => c.id == courseId);
+                if (!course) return;
+
+                showPage('course-page');
+                courseTitle.textContent = course.name;
+
+                const files = db.content.files.filter(f => f.courseId == courseId);
+                courseFilesList.innerHTML = files.length > 0 ? files.map(f => `
+                    <li>${f.name} <a href="${f.data}" download="${f.name}" class="link-style">تحميل</a></li>
+                `).join('') : '<li>لا توجد ملفات بعد.</li>';
+
+                const announcements = db.content.announcements.filter(a => a.courseId == courseId);
+                courseAnnouncementsList.innerHTML = announcements.length > 0 ? announcements.map(a => `
+                    <li><strong>${a.title}</strong><br>${a.content}</li>
+                `).join('') : '<li>لا توجد إعلانات بعد.</li>';
+            }
+            
+            // --- EVENT LISTENERS ---
+            showRegisterLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                loginSection.classList.add('hidden');
+                registerSection.classList.remove('hidden');
+            });
+
+            showLoginLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                registerSection.classList.add('hidden');
+                loginSection.classList.remove('hidden');
+            });
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                const user = db.users.find(u => u.email === email && u.password === password);
+                if (user) {
+                    db.currentUser = user;
+                    saveToLocalStorage();
+                    renderDashboard();
+                } else {
+                    alert('البريد الإلكتروني أو كلمة المرور غير صحيحة.');
+                }
+            });
+
+            registerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('register-name').value;
+                const email = document.getElementById('register-email').value;
+                const password = document.getElementById('register-password').value;
+                const role = document.getElementById('register-role').value;
+                
+                if (db.users.some(u => u.email === email)) {
+                    alert('هذا البريد الإلكتروني مسجل بالفعل.');
+                    return;
+                }
+
+                const newUser = {
+                    id: Date.now(),
+                    name, email, password, role
+                };
+                db.users.push(newUser);
+                saveToLocalStorage();
+                alert('تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.');
+                showLoginLink.click();
+            });
+
+            logoutBtn.addEventListener('click', () => {
+                db.currentUser = null;
+                saveToLocalStorage();
+                hideHeader();
+                showPage('auth-page');
+            });
+
+            dashboardLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                renderDashboard();
+            });
+
+            // Teacher Actions
+            createCourseForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const courseName = document.getElementById('course-name').value;
+                const newCourse = {
+                    id: Date.now(),
+                    name: courseName,
+                    teacherId: db.currentUser.id
+                };
+                db.courses.push(newCourse);
+                saveToLocalStorage();
+                alert(`تم إنشاء مادة "${courseName}" بنجاح!`);
+                createCourseForm.reset();
+                renderTeacherDashboard();
+            });
+
+            // Drag and Drop for files
+            dropzone.addEventListener('click', () => fileInput.click());
+            dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.style.borderColor = 'var(--primary-color)'; });
+            dropzone.addEventListener('dragleave', () => { dropzone.style.borderColor = 'var(--border-color)'; });
+            dropzone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropzone.style.borderColor = 'var(--border-color)';
+                handleFiles(e.dataTransfer.files);
+            });
+            fileInput.addEventListener('change', () => handleFiles(fileInput.files));
+
+            function handleFiles(files) {
+                const courseId = announcementCourseSelect.value; // Assume file is for the selected course
+                if (!courseId) {
+                    alert('يرجى اختيار المادة أولاً من قائمة "نشر إعلان".');
+                    return;
+                }
+                Array.from(files).forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        db.content.files.push({
+                            id: Date.now() + Math.random(),
+                            courseId: parseInt(courseId),
+                            name: file.name,
+                            data: event.target.result // Data URL for download
+                        });
+                        saveToLocalStorage();
+                        alert(`تم رفع الملف "${file.name}" بنجاح!`);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            announcementForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const courseId = parseInt(document.getElementById('announcement-course').value);
+                const title = document.getElementById('announcement-title').value;
+                const content = announcementContent.innerHTML;
+
+                db.content.announcements.push({
+                    id: Date.now(),
+                    courseId,
+                    title,
+                    content,
+                    timestamp: Date.now()
+                });
+                saveToLocalStorage();
+                alert('تم نشر الإعلان بنجاح!');
+                announcementForm.reset();
+                announcementContent.innerHTML = '';
+                renderTeacherDashboard();
+            });
+            
+            // Rich Text Editor
+            boldBtn.addEventListener('click', () => document.execCommand('bold'));
+            italicBtn.addEventListener('click', () => document.execCommand('italic'));
+            listBtn.addEventListener('click', () => document.execCommand('insertUnorderedList'));
+
+            // Course page navigation
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('.course-item-card')) {
+                    const courseId = e.target.closest('.course-item-card').dataset.courseId;
+                    renderCoursePage(courseId);
+                }
+            });
+
+            backToDashboardBtn.addEventListener('click', renderDashboard);
+
+            // --- INITIAL LOAD ---
+            if (db.currentUser) {
+                renderDashboard();
+            } else {
+                showPage('auth-page');
+            }
+        });
+    </script>
+</body>
+</html>
